@@ -23,7 +23,7 @@ concurrency:
 jobs:
     # Lint/format check, type-check, unit tests, and e2e tests
     test:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
             - name: Checkout
               uses: actions/checkout@v6
