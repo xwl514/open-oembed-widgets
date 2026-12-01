@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, searchForWorkspaceRoot } from "vite";
 import pkg from "./package.json" with { type: "json" };
 
-// Deployed under https://vzsoares.github.io/open-oembed-widgets/
+// Deployed under https://xwl514.github.io/open-oembed-widgets/
 const REPO_BASE = "/open-oembed-widgets/";
 
 export default defineConfig(({ command }) => ({

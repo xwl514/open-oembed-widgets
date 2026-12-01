@@ -6,11 +6,11 @@ Tiny, monochrome, **client-side** widgets you can embed in any
 [oEmbed](https://oembed.com/) consumer — [Notion](https://notion.so) and others.
 No backend — everything runs in the browser and is hosted on GitHub Pages.
 
-**[Open the gallery →](https://vzsoares.github.io/open-oembed-widgets/)** ·
-**[Showcase](https://vzsoares.github.io/open-oembed-widgets/showcase/)** ·
-**[How to use](https://vzsoares.github.io/open-oembed-widgets/help/)**
+**[Open the gallery →](https://xwl514.github.io/open-oembed-widgets/)** ·
+**[Showcase](https://xwl514.github.io/open-oembed-widgets/showcase/)** ·
+**[How to use](https://xwl514.github.io/open-oembed-widgets/help/)**
 
-[![Open oEmbed Widgets gallery](docs/screenshot.png)](https://vzsoares.github.io/open-oembed-widgets/)
+[![Open oEmbed Widgets gallery](docs/screenshot.png)](https://xwl514.github.io/open-oembed-widgets/)
 
 Pick a widget, tweak it (theme, options, padding), copy the link, and paste it
 into your tool — no account, no code. Widgets are transparent and scale to fit

@@ -33,7 +33,7 @@ const EXAMPLES: Record<string, string> = {
     onthisday: "type=selected",
     weather: "city=Tokyo",
     github: "user=vzsoares",
-    links: "btns=GitHub|https://github.com/vzsoares;Website|https://vzsoares.github.io/open-oembed-widgets/",
+    links: "btns=GitHub|https://github.com/vzsoares;Website|https://xwl514.github.io/open-oembed-widgets/",
     quote: "collection=motivation",
     nameday: "lang=cz",
 };

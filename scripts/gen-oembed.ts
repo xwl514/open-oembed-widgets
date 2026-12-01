@@ -5,7 +5,7 @@ import { widgets } from "../src/widgets/manifest";
 // Static oEmbed: with no backend we can't host a dynamic endpoint, so we
 // pre-generate one JSON document per widget. The widget pages link to these
 // via <link rel="alternate" type="application/json+oembed">.
-const SITE_URL = "https://vzsoares.github.io/open-oembed-widgets";
+const SITE_URL = "https://xwl514.github.io/open-oembed-widgets";
 const DIST = resolve(process.cwd(), "dist");
 
 for (const w of widgets) {

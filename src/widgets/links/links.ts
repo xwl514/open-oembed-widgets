@@ -75,7 +75,7 @@ const DEMO: ButtonDef[] = [
     },
     {
         text: "Website",
-        url: "https://vzsoares.github.io/open-oembed-widgets/",
+        url: "https://xwl514.github.io/open-oembed-widgets/",
         color: "",
         textColor: "",
     },
