@@ -29,6 +29,15 @@ describe("parseDate", () => {
 });
 
 describe("dayDiff", () => {
+    test("keeps years below 100 instead of mapping them into the 1900s", () => {
+        const target = new Date(0);
+        target.setFullYear(100, 0, 1);
+        target.setHours(0, 0, 0, 0);
+        const previous = new Date(target);
+        previous.setDate(previous.getDate() - 1);
+        expect(dayDiff(target.getTime(), previous.getTime())).toBe(1);
+    });
+
     test("ignores the time of day on both sides", () => {
         const target = new Date(2026, 4, 30, 23, 0).getTime();
         expect(dayDiff(target, now)).toBe(2);

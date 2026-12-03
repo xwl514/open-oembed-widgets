@@ -1,3 +1,5 @@
+import { parseEvents } from "./days-counter/config";
+
 export interface RangeOption {
     /** Query-param value and selector id. */
     id: string;
@@ -40,7 +42,8 @@ export type ParamType =
     | "date"
     | "text"
     | "buttons"
-    | "urls";
+    | "urls"
+    | "dates";
 
 /** A configurable widget option surfaced as a query param + gallery selector. */
 export interface WidgetParam {
@@ -89,6 +92,13 @@ export function dimensionsFor(
     w: WidgetDef,
     params?: Record<string, string>,
 ): Dimensions {
+    if (w.id === "days-counter") {
+        const { events, invalid } = parseEvents(params?.events ?? null);
+        return {
+            width: w.width,
+            height: 176 + Math.max(1, events.length) * 100 + (invalid ? 48 : 0),
+        };
+    }
     if (params?.orient === "portrait") {
         return { width: w.height, height: w.width };
     }
@@ -290,6 +300,34 @@ export const widgets: WidgetDef[] = [
                 placeholder: "e.g. New Year",
                 default: "",
             },
+        ],
+    },
+    {
+        id: "days-counter",
+        title: "Days Counter",
+        description:
+            "Several meaningful dates in one frosted-glass card. Count down or look back, together.",
+        width: 480,
+        height: 476,
+        fit: false,
+        params: [
+            {
+                key: "title",
+                label: "Title",
+                type: "text",
+                placeholder: "值得记住的日子",
+                default: "",
+            },
+            {
+                key: "lang",
+                label: "Language",
+                options: [
+                    { id: "zh", label: "中文" },
+                    { id: "en", label: "EN" },
+                ],
+                default: "zh",
+            },
+            { key: "events", label: "Dates", type: "dates", default: "" },
         ],
     },
     {

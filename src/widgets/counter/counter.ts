@@ -33,7 +33,8 @@ export interface CounterView {
 /** Local midnight (start of day) for a given instant. */
 function startOfDay(ms: number): number {
     const d = new Date(ms);
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
 }
 
 /**

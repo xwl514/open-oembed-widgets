@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Days Counter · Open oEmbed Widgets</title>
+        <meta name="description" content="Keep several meaningful dates together in one frosted-glass days counter." />
+        <link rel="icon" href="/favicon.ico" />
+        <!-- Keep the original URL when embedding: a static oEmbed response
+             cannot preserve a visitor's events query string. -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Days Counter" />
+        <meta property="og:description" content="Multiple dates, one frosted-glass card." />
+        <link rel="stylesheet" href="/src/styles.css" />
+        <link rel="stylesheet" href="/src/widgets/days-counter/style.css" />
+        <script type="module" src="/src/widgets/days-counter/index.ts"></script>
+    </head>
+    <body class="font-sans">
+        <main class="days-scene" x-data="daysCounter" x-cloak>
+            <section class="days-glass" aria-labelledby="days-title">
+                <header class="days-header">
+                    <div class="days-eyebrow">
+                        <span>DAYS COUNTER</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="4" /><path d="M8 3v5m8-5v5M4 11h16M8 15h2m4 0h2" /></svg>
+                    </div>
+                    <h1 id="days-title" class="days-title" x-text="config.title"></h1>
+                    <p class="days-today" x-text="today"></p>
+                </header>
+                <ul class="days-events" x-show="events.length" :aria-label="config.lang === 'zh' ? '日子列表' : 'Dates'">
+                    <template x-for="(event, index) in events" :key="index">
+                        <li class="days-event">
+                            <div>
+                                <h2 class="days-label" x-text="event.label"></h2>
+                                <time class="days-date" :datetime="event.date" x-text="event.displayDate"></time>
+                            </div>
+                            <div class="days-count">
+                                <span class="days-number" x-text="event.days"></span>
+                                <span class="days-caption" x-text="event.caption"></span>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+                <p class="days-empty" x-show="!events.length" x-text="config.lang === 'zh' ? '还没有日子。在组件画廊添加名称和日期，留住你的重要时刻。' : 'No dates yet. Add a name and date in the widget gallery to get started.'"></p>
+                <p class="days-notice" x-show="config.invalid" role="status" x-text="config.lang === 'zh' ? '部分日期无效或超出 12 项，请在组件画廊检查。' : 'Some dates are invalid or exceed the 12-date limit. Check them in the gallery.'"></p>
+            </section>
+        </main>
+    </body>
+</html>

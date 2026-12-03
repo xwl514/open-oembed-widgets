@@ -7,6 +7,14 @@ import {
     toggleTheme,
 } from "./lib/theme";
 import {
+    type DayEvent,
+    defaultEvents,
+    eventDate,
+    localDate,
+    MAX_EVENTS,
+    parseEvents,
+} from "./widgets/days-counter/config";
+import {
     type Dimensions,
     dimensionsFor,
     type WidgetDef,
@@ -65,6 +73,12 @@ interface Home {
     addImageRow(): void;
     removeImageRow(index: number): void;
     serializeImages(): string;
+    dateRows: DayEvent[];
+    maxDates: number;
+    addDateRow(): void;
+    removeDateRow(index: number): void;
+    serializeDates(): string;
+    validDate(value: string): boolean;
     readonly themeLabel: string;
 }
 
@@ -88,6 +102,8 @@ Alpine.data(
             },
         ],
         imageRows: [{ url: "" }],
+        dateRows: defaultEvents(),
+        maxDates: MAX_EVENTS,
 
         paramValue(w, key) {
             return this.selected[w.id]?.[key] ?? "";
@@ -95,6 +111,9 @@ Alpine.data(
 
         // Preview/embed dimensions, honoring the orientation selection.
         dims(w) {
+            if (w.id === "days-counter") {
+                return dimensionsFor(w, { events: this.serializeDates() });
+            }
             return dimensionsFor(w, this.selected[w.id]);
         },
 
@@ -126,6 +145,9 @@ Alpine.data(
                 const serialized = this.serializeImages();
                 if (serialized) q.set(urlsParam.key, serialized);
                 else q.delete(urlsParam.key);
+            }
+            if (w.params?.some((p) => p.type === "dates")) {
+                q.set("events", this.serializeDates());
             }
             return q.toString();
         },
@@ -215,6 +237,28 @@ Alpine.data(
                 .join(",");
         },
 
+        addDateRow() {
+            if (this.dateRows.length < this.maxDates) {
+                this.dateRows.push({
+                    label: "",
+                    date: localDate(new Date()),
+                    mode: "auto",
+                });
+            }
+        },
+
+        removeDateRow(index) {
+            this.dateRows.splice(index, 1);
+        },
+
+        serializeDates() {
+            return JSON.stringify(this.dateRows);
+        },
+
+        validDate(value) {
+            return eventDate(value) !== null;
+        },
+
         // Parse a previously-built widget URL back into the gallery: detect the
         // widget, apply its theme + params, and scroll to its card to edit.
         importUrl(raw) {
@@ -248,6 +292,11 @@ Alpine.data(
                     const value = q.get(p.key);
                     if (value !== null) group[p.key] = value;
                 }
+            }
+            if (widget.id === "days-counter") {
+                const parsed = parseEvents(q.get("events"));
+                this.dateRows = parsed.events;
+                this.importError = parsed.invalid > 0;
             }
             document
                 .getElementById(`w-${widget.id}`)

@@ -27,6 +27,7 @@ export default defineConfig(({ command }) => ({
                 worldclock: resolve(process.cwd(), "worldclock/index.html"),
                 timer: resolve(process.cwd(), "timer/index.html"),
                 counter: resolve(process.cwd(), "counter/index.html"),
+                daysCounter: resolve(process.cwd(), "days-counter/index.html"),
                 moon: resolve(process.cwd(), "moon/index.html"),
                 images: resolve(process.cwd(), "images/index.html"),
                 progress: resolve(process.cwd(), "progress/index.html"),

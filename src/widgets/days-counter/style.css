@@ -1,0 +1,201 @@
+/* The backdrop lives inside the iframe so frost is visible in any host page. */
+.days-scene {
+    --glass-fill: rgb(255 255 255 / 52%);
+    --glass-line: rgb(255 255 255 / 86%);
+    --glass-ink: #26292f;
+    --glass-muted: #5c626e;
+    --glass-orb: #aeb7c5;
+    --glass-row: rgb(255 255 255 / 36%);
+    --glass-divider: rgb(86 98 116 / 13%);
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+    display: grid;
+    align-content: center;
+    color: var(--glass-ink);
+}
+
+.days-scene::before,
+.days-scene::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: var(--glass-orb);
+    filter: blur(38px);
+}
+
+.days-scene::before {
+    width: 55%;
+    height: 58%;
+    top: 12%;
+    right: 8%;
+    opacity: 0.6;
+}
+.days-scene::after {
+    width: 42%;
+    height: 40%;
+    bottom: 10%;
+    left: 10%;
+    opacity: 0.3;
+}
+
+.days-glass {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    margin: auto;
+    border: 1px solid var(--glass-line);
+    border-radius: 26px;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(24px) saturate(135%);
+    backdrop-filter: blur(24px) saturate(135%);
+    box-shadow:
+        0 12px 38px -18px rgb(23 33 49 / 30%),
+        inset 0 1px 0 rgb(255 255 255 / 40%);
+    overflow: hidden;
+}
+
+.days-header {
+    padding: 26px 26px 20px;
+}
+.days-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--glass-muted);
+}
+.days-eyebrow span {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.18em;
+}
+.days-eyebrow svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.4;
+}
+.days-title {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.days-today {
+    margin-top: 5px;
+    color: var(--glass-muted);
+    font-size: 13px;
+}
+.days-events {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 12px;
+}
+.days-event {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    min-height: 92px;
+    padding: 16px 14px;
+    border-top: 1px solid var(--glass-divider);
+}
+.days-event:first-of-type {
+    border-top: 0;
+    border-radius: 16px;
+    background: var(--glass-row);
+}
+.days-label {
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.days-date {
+    display: block;
+    margin-top: 5px;
+    color: var(--glass-muted);
+    font-size: 14px;
+}
+.days-count {
+    text-align: right;
+}
+.days-number {
+    display: block;
+    font-size: clamp(26px, 7vw, 36px);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+}
+.days-caption {
+    display: block;
+    margin-top: 5px;
+    color: var(--glass-muted);
+    font-size: 14px;
+    white-space: nowrap;
+}
+.days-empty {
+    padding: 12px 26px 30px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--glass-muted);
+}
+.days-notice {
+    padding: 0 26px 18px;
+    font-size: 14px;
+    color: var(--glass-muted);
+}
+
+:root[data-theme="dark"] .days-scene {
+    --glass-fill: rgb(24 27 33 / 66%);
+    --glass-line: rgb(255 255 255 / 18%);
+    --glass-ink: #f0f1f3;
+    --glass-muted: #b0b6c1;
+    --glass-orb: #647083;
+    --glass-row: rgb(255 255 255 / 5%);
+    --glass-divider: rgb(255 255 255 / 10%);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .days-scene {
+        --glass-fill: rgb(24 27 33 / 66%);
+        --glass-line: rgb(255 255 255 / 18%);
+        --glass-ink: #f0f1f3;
+        --glass-muted: #b0b6c1;
+        --glass-orb: #647083;
+        --glass-row: rgb(255 255 255 / 5%);
+        --glass-divider: rgb(255 255 255 / 10%);
+    }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+    .days-glass {
+        background: var(--bg);
+    }
+}
+
+@media (max-width: 340px) {
+    .days-scene {
+        padding: 12px;
+    }
+    .days-header {
+        padding: 22px 20px 18px;
+    }
+    .days-event {
+        gap: 10px;
+        padding-inline: 8px;
+    }
+    .days-title {
+        font-size: 20px;
+    }
+    .days-events {
+        padding-inline: 12px;
+    }
+}

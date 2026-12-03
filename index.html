@@ -248,6 +248,33 @@
                                                 </button>
                                             </div>
                                         </template>
+                                        <!-- dates: labelled dates with an independent counting direction -->
+                                        <template x-if="param.type === 'dates'">
+                                            <div class="w-full space-y-3">
+                                                <template x-for="(row, i) in dateRows" :key="i">
+                                                    <div class="rounded-lg border border-border p-3">
+                                                        <div class="mb-2 flex items-center gap-2">
+                                                            <input type="text" x-model.lazy="row.label" maxlength="80" placeholder="日子名称 / Name" :aria-label="`Day ${i + 1} name`" class="min-w-0 flex-1 rounded border border-border bg-transparent px-2 py-1.5 text-sm text-fg" />
+                                                            <button type="button" @click="removeDateRow(i)" :aria-label="`Remove day ${i + 1}`" class="rounded px-2 py-1.5 text-sm text-muted hover:bg-surface hover:text-fg">×</button>
+                                                        </div>
+                                                        <div class="flex flex-wrap items-center gap-2">
+                                                            <input type="date" x-model.lazy="row.date" min="0001-01-01" max="9999-12-31" :aria-label="`Day ${i + 1} date`" :aria-invalid="!validDate(row.date)" class="min-w-0 flex-1 rounded border border-border bg-transparent px-2 py-1.5 text-sm text-fg" />
+                                                            <div class="relative">
+                                                                <select x-model="row.mode" :aria-label="`Day ${i + 1} mode`" class="appearance-none rounded border border-border bg-bg py-1.5 pl-2 pr-7 text-sm text-fg">
+                                                                    <option value="auto">自动 / Auto</option>
+                                                                    <option value="until">倒数 / Until</option>
+                                                                    <option value="since">正数 / Since</option>
+                                                                </select>
+                                                                <svg class="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg>
+                                                            </div>
+                                                        </div>
+                                                        <p x-show="!validDate(row.date)" class="mt-2 text-sm text-muted">请选择有效日期 / Choose a valid date.</p>
+                                                    </div>
+                                                </template>
+                                                <button type="button" @click="addDateRow()" :disabled="dateRows.length >= maxDates" class="rounded-lg border border-border px-3 py-2 text-sm text-fg hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40">+ 添加日子 / Add date</button>
+                                                <span class="ml-2 text-sm text-muted" x-text="`${dateRows.length} / ${maxDates}`"></span>
+                                            </div>
+                                        </template>
                                         <!-- urls: an addable list of image URLs -->
                                         <template x-if="param.type === 'urls'">
                                             <div class="w-full space-y-1.5">

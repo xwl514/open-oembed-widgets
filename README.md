@@ -26,6 +26,7 @@ whatever box they're embedded in.
 | 🌍 World Clock      | `/worldclock/`| Current time across several timezones at once.       |
 | ⏳ Timer            | `/timer/`     | Countdown or count-up in days/hours/minutes/seconds. |
 | 📅 Day Counter      | `/counter/`   | Whole days since or until a date (e.g. a deadline).  |
+| 🗓️ Days Counter     | `/days-counter/` | Multiple named dates in one frosted-glass card. |
 | 🌙 Moon Phase       | `/moon/`      | Current moon phase + illumination, no API.           |
 | 🖼️ Image Rotator    | `/images/`    | Cross-fades through a list of images on a timer.     |
 | 📊 Progress         | `/progress/`  | Day / week / year / custom (incl. life) progress bar.|
@@ -86,6 +87,25 @@ Per-widget options:
 - **Day Counter** — `?date=2026-01-01` (a bare date counts in local time) and
   `?mode=auto|until|since` (default `auto` picks the direction from the date).
   `?label=` adds a caption. Defaults to counting down to the New Year if unset.
+- **Days Counter** — a responsive frosted-glass card for up to 12 dates.
+  Add/remove rows in the gallery, then copy the link. Each row has a name,
+  a calendar date and its own `auto`, `until` or `since` mode, using the same
+  local calendar-day calculation as Day Counter. Dates update at midnight
+  and when the tab becomes visible again. `?title=` customizes the heading;
+  `?lang=zh|en` selects captions (default `zh`); `?theme=light|dark` selects
+  the glass theme. `?events=` is a URL-encoded JSON array, for example:
+  `[{"label":"新年","date":"2027-01-01","mode":"auto"},{"label":"开始","date":"2026-01-01","mode":"since"}]`.
+  The gallery encodes it for you, and pasting the link back restores the rows.
+  An omitted `events` shows three examples; `events=[]` is an empty card.
+  Invalid dates are reported and skipped. The preview height follows the
+  number of rows; resize the actual embed for long names or larger lists.
+  Glass uses an internal backdrop because an iframe cannot blur its host page.
+  No account, API or external image/font service is needed. Configuration
+  lives in the link, so anyone with the link can read the names and dates.
+  This page intentionally omits static oEmbed discovery: a static response
+  would replace the configured URL with a default URL and lose the dates.
+  Embed the original URL directly; a default oEmbed JSON is still generated.
+
 - **Moon Phase** — current phase + illumination, computed from the date (no API).
   `?date=2026-06-29` pins a specific date for testing/showcase.
 - **Image Rotator** — `?src=url1,url2,url3` (comma-separated image URLs; falls
